@@ -12,7 +12,7 @@ export default function PostPage() {
   return (
     <article className="mx-auto max-w-2xl px-6 pt-16 pb-24">
       <Reveal>
-        <p className="eyebrow">Notes · [add a date]</p>
+        <p className="eyebrow">Notes · 26 July 2026</p>
         <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-text sm:text-4xl">
           Designing durable state for a human-in-the-loop agent
         </h1>
