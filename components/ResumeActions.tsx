@@ -9,7 +9,7 @@ export default function ResumeActions() {
         <a
           href={site.links.resumePdf}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="rounded-lg bg-accent px-5 py-2.5 font-mono text-sm font-medium text-[#0b0c0e] transition-opacity hover:opacity-90"
         >
           Download PDF

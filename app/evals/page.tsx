@@ -4,7 +4,7 @@ import Reveal from "@/components/Reveal";
 import { site } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: `Evals — ${site.name}`,
+  title: `Evals - ${site.name}`,
   description:
     "Measured quality: execution accuracy, refusal correctness, and a self-correction loop you can toggle.",
 };
@@ -18,7 +18,7 @@ export default function EvalsPage() {
           Evals
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
-          Anyone can build a demo. The harder, rarer skill is proving it works —
+          Anyone can build a demo. The harder, rarer skill is proving it works -
           and catching it when it breaks. Here are real numbers from the AI Data
           Copilot, measured against a reference-SQL golden set, plus the reusable
           harness I use to keep quality from drifting.
@@ -45,7 +45,7 @@ export default function EvalsPage() {
           <a
             href={site.links.github}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="mt-5 inline-block font-mono text-sm text-accent hover:underline"
           >
             See the code on GitHub →

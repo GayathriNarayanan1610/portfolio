@@ -104,7 +104,7 @@ export default function AgentFlow() {
           {step === -1 ? (
             <p className="text-sm text-muted">
               A live model of the Agentic Integration Service. Step through a
-              real run: LLM-routed tool calls, a human approval gate on the
+              real run: Azure OpenAI-routed tool calls, a human approval gate on the
               high-value action, and durable state you can prove by restarting
               mid-run.
             </p>
@@ -131,7 +131,7 @@ export default function AgentFlow() {
                   </p>
                   {restartNote && (
                     <p className="mt-2 text-xs text-text">
-                      Container was restarted — the pending approval was restored
+                      Container was restarted - the pending approval was restored
                       from Postgres. Nothing lost.
                     </p>
                   )}
@@ -154,7 +154,7 @@ export default function AgentFlow() {
 
               {status === "done" && (
                 <p className="mt-3 font-mono text-xs text-accent">
-                  ✓ run complete — every step is replayable from the audit log
+                  ✓ run complete - every step is replayable from the audit log
                 </p>
               )}
             </>
@@ -197,7 +197,7 @@ export default function AgentFlow() {
         </p>
         <div className="mt-3 space-y-2">
           {log.length === 0 ? (
-            <p className="font-mono text-xs text-faint">— empty —</p>
+            <p className="font-mono text-xs text-faint">- empty -</p>
           ) : (
             log.map((entry, i) => (
               <div

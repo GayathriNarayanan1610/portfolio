@@ -5,7 +5,7 @@ import { site } from "@/lib/config";
 import { resume } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: `Resume — ${site.name}`,
+  title: `Resume - ${site.name}`,
   description: `${site.role} resume.`,
 };
 
@@ -33,7 +33,7 @@ export default function ResumePage() {
               <a
                 href={site.links.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="hover:text-accent"
               >
                 LinkedIn
@@ -41,7 +41,7 @@ export default function ResumePage() {
               <a
                 href={site.links.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="hover:text-accent"
               >
                 github.com/{site.githubUsername}

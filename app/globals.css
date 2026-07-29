@@ -9,7 +9,7 @@
   --border: #23262e;
   --text: #e7e9ec;
   --muted: #9aa0ab;
-  --faint: #5a606b;
+  --faint: #7b8291;
   --accent: #7c93ff;
   --accent-soft: rgba(124, 147, 255, 0.12);
 }
@@ -51,7 +51,7 @@ body::before {
   color: var(--text);
 }
 
-/* Focus — always visible for keyboard users */
+/* Focus - always visible for keyboard users */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -115,7 +115,7 @@ body::before {
   color: var(--accent);
 }
 
-/* Print styles — Resume page prints cleanly to PDF */
+/* Print styles - Resume page prints cleanly to PDF */
 @media print {
   body::before {
     display: none;

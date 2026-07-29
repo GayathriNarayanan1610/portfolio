@@ -9,6 +9,7 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/systems", label: "Systems" },
   { href: "/evals", label: "Evals" },
+  { href: "/writing", label: "Writing" },
   { href: "/timeline", label: "Timeline" },
   { href: "/resume", label: "Resume" },
 ];
@@ -61,6 +62,13 @@ export default function Nav() {
           })}
         </ul>
 
+        <a
+          href={`mailto:${site.email}`}
+          className="ml-2 hidden items-center rounded-md border border-border px-3 py-1.5 font-mono text-[0.8rem] text-muted transition-colors hover:border-accent/40 hover:text-accent md:inline-flex"
+        >
+          Get in touch
+        </a>
+
         <button
           onClick={() => setOpen((v) => !v)}
           className="flex h-9 w-9 items-center justify-center rounded-md text-muted hover:text-text md:hidden"
@@ -100,6 +108,14 @@ export default function Nav() {
               </li>
             );
           })}
+          <li className="mt-2 border-t border-border pt-3">
+            <a
+              href={`mailto:${site.email}`}
+              className="block py-2 font-mono text-sm text-accent"
+            >
+              Get in touch
+            </a>
+          </li>
         </ul>
       )}
     </nav>

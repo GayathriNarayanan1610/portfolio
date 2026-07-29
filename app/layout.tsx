@@ -5,14 +5,30 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: `${site.name} — ${site.role}`,
-  description: site.tagline,
+  description: site.seoDescription,
   openGraph: {
     title: `${site.name} — ${site.role}`,
-    description: site.tagline,
+    description: site.seoDescription,
+    url: site.url,
+    siteName: site.name,
     type: "website",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — ${site.role}`,
+      },
+    ],
   },
-  metadataBase: new URL("https://example.com"),
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — ${site.role}`,
+    description: site.seoDescription,
+    images: ["/og.png"],
+  },
 };
 
 export default function RootLayout({

@@ -108,9 +108,9 @@ export default function EvalDashboard() {
       {/* Harness metric catalog */}
       <div>
         <p className="eyebrow">Reusable harness</p>
-        <h3 className="mt-2 font-display text-xl font-semibold text-text">
+        <h2 className="mt-2 font-display text-xl font-semibold text-text">
           What the evaluation harness measures
-        </h3>
+        </h2>
         <p className="mt-2 max-w-2xl text-sm text-muted">
           The same suite runs as a regression check, so a model or prompt change
           can&apos;t quietly degrade quality.

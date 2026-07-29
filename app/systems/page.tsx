@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import AgentFlow from "@/components/AgentFlow";
+import ArchitectureDiagram from "@/components/ArchitectureDiagram";
+import CodeBlock from "@/components/CodeBlock";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/config";
 import { projects } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: `Systems — ${site.name}`,
+  title: `Systems - ${site.name}`,
   description:
     "Production agentic systems: durable state, human-in-the-loop, and auditability you can step through.",
 };
@@ -20,7 +22,7 @@ export default function SystemsPage() {
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
           Most agent demos fall over the moment something real happens. This one
-          is built for real conditions — step through an actual run of my
+          is built for real conditions - step through an actual run of my
           Agentic Integration Service and watch the audit log build, hit the
           human approval gate, and prove the state is durable by restarting
           mid-run.
@@ -30,6 +32,27 @@ export default function SystemsPage() {
       <Reveal delay={80}>
         <div className="mt-10">
           <AgentFlow />
+        </div>
+      </Reveal>
+      
+      {/* Architecture */}
+      <Reveal>
+        <div className="mt-20">
+          <p className="eyebrow">Architecture</p>
+          <h2 className="mt-3 font-display text-2xl font-semibold text-text sm:text-3xl">
+            How it&apos;s actually put together
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+            The stepper above shows behavior over time. This is the structural
+            view - services, boundaries, and the state that makes durability
+            possible.
+          </p>
+        </div>
+      </Reveal>
+
+      <Reveal delay={80}>
+        <div className="mt-8">
+          <ArchitectureDiagram />
         </div>
       </Reveal>
 
@@ -81,6 +104,16 @@ export default function SystemsPage() {
                 </ul>
               )}
 
+              {p.codeSnippet && (
+                <div className="mt-5">
+                  <CodeBlock
+                    filename={p.codeSnippet.filename}
+                    language={p.codeSnippet.language}
+                    code={p.codeSnippet.code}
+                  />
+                </div>
+              )}
+
               <div className="mt-5 flex flex-wrap gap-2">
                 {p.tags.map((t) => (
                   <span
@@ -91,6 +124,21 @@ export default function SystemsPage() {
                   </span>
                 ))}
               </div>
+
+              {p.liveUrl && (
+                <a
+                  href={p.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 font-mono text-xs font-medium text-[#0b0c0e] transition-opacity hover:opacity-90"
+                >
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0b0c0e] opacity-40" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0b0c0e]" />
+                  </span>
+                  Open live app ↗
+                </a>
+              )}
             </article>
           </Reveal>
         ))}

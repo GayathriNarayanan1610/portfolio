@@ -57,7 +57,7 @@ export default function GitHubProjects({ count = 6 }: { count?: number }) {
         if (!res.ok) {
           throw new Error(
             res.status === 403
-              ? "GitHub rate limit reached — try again in a bit."
+              ? "GitHub rate limit reached - try again in a bit."
               : `GitHub returned ${res.status}.`
           );
         }
@@ -98,7 +98,7 @@ export default function GitHubProjects({ count = 6 }: { count?: number }) {
         <a
           href={site.links.github}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="mt-2 inline-block font-mono text-xs text-accent hover:underline"
         >
           View all on GitHub →
@@ -138,7 +138,7 @@ export default function GitHubProjects({ count = 6 }: { count?: number }) {
           key={repo.id}
           href={repo.html_url}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="group flex flex-col rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-surface-2"
         >
           <div className="flex items-start justify-between gap-3">

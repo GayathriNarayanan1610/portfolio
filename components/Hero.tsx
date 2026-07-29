@@ -3,6 +3,9 @@ import { site } from "@/lib/config";
 import { signals } from "@/lib/data";
 
 export default function Hero() {
+  const resumeHref = site.links.resumePdf || "/resume";
+  const resumeIsPdf = Boolean(site.links.resumePdf);
+
   return (
     <section className="mx-auto max-w-content px-6 pt-20 pb-12 sm:pt-28">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 animate-fade-up">
@@ -50,10 +53,17 @@ export default function Hero() {
         <a
           href={site.links.github}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="rounded-lg border border-border px-5 py-2.5 font-mono text-sm text-muted transition-colors hover:border-accent/40 hover:text-text"
         >
           GitHub
+        </a>
+        <a
+          href={resumeHref}
+          {...(resumeIsPdf ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          className="rounded-lg border border-border px-5 py-2.5 font-mono text-sm text-muted transition-colors hover:border-accent/40 hover:text-text"
+        >
+          Resume{resumeIsPdf ? " (PDF)" : ""}
         </a>
       </div>
 
