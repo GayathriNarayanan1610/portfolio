@@ -14,7 +14,7 @@ const posts = [
     slug: "durable-state-checkpointing",
     title: "Designing durable state for a human-in-the-loop agent",
     dek: "How the Agentic Integration Service survives a container restart mid-approval - and what I'd do differently.",
-    date: "Add a date",
+    date: "26 July 2026",
   },
 ];
 
