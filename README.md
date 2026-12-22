@@ -36,8 +36,9 @@ Almost everything lives in two files:
 
 Then optionally:
 
-- After editing resume content, refresh the PDF: open `/resume`, print to PDF
-  (A4, no headers or footers), and save it over `public/Gayathri.pdf`.
+- The Resume button downloads `public/Gayathri.pdf`. Replace that file to update
+  the CV, and keep `lib/data.ts` in step with it. The repo is public, so leave
+  out your phone number and address.
 - Tweak colors in `app/globals.css` (the `:root` variables) — the accent is
   `--accent`.
 

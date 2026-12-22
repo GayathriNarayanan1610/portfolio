@@ -290,8 +290,8 @@ export const timeline: TimelineEntry[] = [
     title: "Applied AI Engineer (Contract)",
     org: "Kusnierz Consolidated Manufacturing Ltd.",
     summary:
-      "Building agentic systems in LangGraph with MCP, human approval gates, and evaluation-first delivery, following my internship with the company.",
-    tags: ["LangGraph", "MCP", "Agents", "Evaluation"],
+      "Designed a three-agent assistant for HR, finance, and IT support teams, connected to live company systems through MCP servers I built, with human approval before any action runs.",
+    tags: ["Multi-agent", "MCP", "RAG", "Langfuse"],
   },
   {
     period: "Jun - Sep 2026",
@@ -322,31 +322,31 @@ export const timeline: TimelineEntry[] = [
     title: "Application Development Team Lead",
     org: "Accenture",
     summary:
-      "Led a seven-person team that took an insurer's first LLM application from pilot to around 1,000 users. Built the platform and services layer that enterprise AI and intelligent-automation workloads ran on, with reliability, integration, and observability as the core mandate. Owned delivery end-to-end, mentored engineers, ran reviews, and enforced CI/CD standards.",
-    tags: ["Leadership", "LLMs", "Platform", "CI/CD", "Observability"],
+      "Led a seven-person team that took an insurer's first LLM application from pilot to around 1,000 weekly users across 10,000+ documents. Designed its hybrid retrieval, document-level access control, and release quality checks.",
+    tags: ["Leadership", "RAG", "Azure OpenAI", "Access control", "Evaluation"],
   },
   {
     period: "Dec 2020 - Nov 2023",
     title: "Senior Software Engineer",
     org: "Accenture",
     summary:
-      "Delivered enterprise integration in Python on Azure: 100+ production integrations and migration of 40+ APIs to Azure Integration Services, handling real-world usage at scale.",
-    tags: ["Python", "Azure", "Integrations", "APIs"],
+      "Moved 40+ integration services from webMethods to Azure, led the upgrade of 120+ services to Mule 4.4, and built deployment pipelines for 100+ services.",
+    tags: ["Azure", "MuleSoft", "Integrations", "CI/CD"],
   },
   {
     period: "Jun 2018 - Nov 2020",
-    title: "Analyst",
+    title: "Application Development Analyst",
     org: "Accenture",
     summary:
-      "Built and supported backend integration services and APIs in enterprise environments, with a focus on reliability and testability.",
-    tags: ["Backend", "Reliability", "Testing"],
+      "Built 100+ reusable APIs connecting Salesforce, mainframe, .NET, and messaging systems. Became a MuleSoft Certified Developer.",
+    tags: ["MuleSoft", "APIs", "Java"],
   },
   {
     period: "Nov 2016 - May 2018",
-    title: "Associate Software Engineer",
+    title: "Application Development Associate",
     org: "Accenture",
-    summary: "Delivered backend software components within larger enterprise systems.",
-    tags: ["Backend", "Enterprise"],
+    summary: "Set up and supported PeopleSoft Financials for around 50 business units, working directly with finance users.",
+    tags: ["PeopleSoft", "Finance systems"],
   },
   {
     period: "2012 - 2016",
@@ -368,7 +368,10 @@ export const resume = {
       org: "Kusnierz Consolidated Manufacturing Ltd.",
       period: "Nov 2026 - Present",
       points: [
-        "Building agentic systems in LangGraph with MCP, human approval gates, and evaluation-first delivery, following an internship with the company.",
+        "Designed an AI assistant for HR, finance, and IT support teams made of three agents: one answers questions from documents, one looks into business data, and one carries out requests.",
+        "Connected the agents to live HR, IT, and Finance systems through MCP servers I built (FastMCP), with input validation and human approval before any action runs.",
+        "Built the RAG document search, choosing pgvector after comparing it with FAISS and Pinecone on search quality, speed, filtering, and running effort.",
+        "Responsible for testing and monitoring: agent decisions, tool calls, delays, and failures are traced in Langfuse. Also wrote the Kubernetes (GKE) deployment configuration.",
       ],
     },
     {
@@ -380,16 +383,16 @@ export const resume = {
       ],
     },
     {
-      role: "Team Lead",
+      role: "Application Development Team Lead",
       org: "Accenture",
       period: "Dec 2023 - Aug 2025",
       points: [
-        "Led a seven-person team that took an insurer's first LLM application from pilot to around 1,000 users.",
-        "Built the platform layer for enterprise AI: reusable Python APIs and secure backend services enabling AI workflows, orchestration, and data access across multiple enterprise systems.",
-        "Led the migration of 40+ APIs to Azure Integration Services, replacing ageing integration layers that were constraining scale and improving performance and reliability across connected systems.",
-        "Shipped production cloud services with authentication, monitoring, logging, CI/CD, and governance controls, meeting the security and audit requirements of regulated clients in finance, healthcare, and utilities.",
-        "Partnered with solution architects and business stakeholders to identify AI-automation opportunities and turn ambiguous requirements into technical designs that shipped.",
-        "Mentored engineers and set engineering standards through code reviews and knowledge sharing.",
+        "Led a seven-person team that took an insurer's first LLM application from pilot to around 1,000 weekly users, answering questions across 10,000+ policy, claims, and underwriting documents (Azure OpenAI, Copilot Studio).",
+        "Designed the retrieval: document chunking, index structure, and hybrid keyword and vector search with re-ranking (Azure AI Search, Python, FastAPI). It found the right document in the top 5 results 87% of the time (Recall@5 0.87).",
+        "Enforced document-level access by filtering results by security group (Entra ID), and tested that blocked users really were blocked.",
+        "Proposed and ran the quality checks: an expert-reviewed test set, a check before each release, and a step that verified answers against their sources and sent unclear questions to human support.",
+        "Built a reusable Python layer of APIs and services with security, access control, monitoring, and automated deployment, and Terraform templates for consistent AWS environments.",
+        "Managed two direct reports and helped with hiring.",
       ],
     },
     {
@@ -397,10 +400,10 @@ export const resume = {
       org: "Accenture",
       period: "Dec 2020 - Nov 2023",
       points: [
-        "Built the secure backend services and data pipelines underpinning intelligent-automation initiatives, the platform layer those workflows ran on.",
-        "Architected API-led integrations across Azure and MuleSoft (100+ over tenure), connecting enterprise systems, including Salesforce, PeopleSoft, and mainframe, that previously depended on manual data transfer.",
-        "Designed event-driven architectures on Azure (Service Bus, Logic Apps, Functions), replacing batch processes with real-time, high-throughput data flows.",
-        "Built CI/CD pipelines (Azure DevOps, Jenkins, Maven) with automated testing, code review, and containerised deployment; ran performance benchmarking and load testing to keep services available under peak load.",
+        "Moved 40+ integration services from webMethods to Azure with a team of 10-15, choosing the right Azure service for each and leading design, build, and go-live for most of them.",
+        "Planned and led the upgrade of 120+ services from Mule 3.9 to 4.4 against a tight deadline, building 50+ of them myself.",
+        "Built automated build and deployment pipelines (Azure DevOps) for 100+ services, replacing four older tools, with automatic quality and security checks.",
+        "Set up network security and API gateway rules in test environments (Azure Firewall, NSGs, API Management), and worked with the infrastructure team for production.",
       ],
     },
     {
@@ -408,14 +411,17 @@ export const resume = {
       org: "Accenture",
       period: "Jun 2018 - Nov 2020",
       points: [
-        "Developed API-led integrations (REST and SOAP) on the MuleSoft Anypoint Platform for a global insurance client (QBE), connecting enterprise systems including Salesforce, PeopleSoft, and mainframe applications via JMS/Active MQ messaging; supported and debugged production integrations affecting live business data flows.",
+        "Built 100+ reusable MuleSoft APIs that let Salesforce, mainframe, .NET, and messaging systems share data, and wrote Java code for finance and payment functions.",
+        "Upgraded 80+ services from Mule 3.8 to 3.9, and became a MuleSoft Certified Developer.",
       ],
     },
     {
       role: "Application Development Associate",
       org: "Accenture",
       period: "Nov 2016 - May 2018",
-      points: ["Built and tested enterprise integration components on MuleSoft, and carried out major version migrations (Mule 3.8 through 4.4), replacing deprecated components and working to client delivery standards."],
+      points: [
+        "Set up and supported PeopleSoft Financials (accounts payable, general ledger, travel and expenses) for around 50 business units, working directly with finance users.",
+      ],
     },
   ],
 
@@ -439,6 +445,7 @@ export const resume = {
         "Prompt-injection defence",
         "PII redaction",
         "Grounding & evidence checks",
+        "Document-level access control (Entra ID)",
         "Audit logging",
         "Least-privilege agents",
       ],
@@ -447,7 +454,9 @@ export const resume = {
       group: "Retrieval & knowledge",
       items: [
         "RAG",
+        "Hybrid search & re-ranking",
         "pgvector",
+        "Azure AI Search",
         "Embeddings",
         "Knowledge graphs",
         "Neo4j",
@@ -482,12 +491,16 @@ export const resume = {
         "Postgres",
         "React",
         "TypeScript",
+        "C# / .NET",
+        "Java",
       ],
     },
     {
       group: "Cloud & delivery",
       items: [
         "Azure Container Apps",
+        "AWS",
+        "Kubernetes (GKE)",
         "GCP Cloud Run",
         "Cloud SQL",
         "Pub/Sub",
@@ -501,7 +514,7 @@ export const resume = {
       group: "Enterprise integration",
       items: [
         "100+ production integrations",
-        "40+ API migrations",
+        "40+ services migrated to Azure",
         "Azure Integration Services",
         "MuleSoft",
         "Salesforce",
@@ -524,6 +537,8 @@ export const resume = {
   ],
 
   additional: [
+    "MuleSoft Certified Developer, Mule 4 (2020)",
+    "Languages: English (fluent), German (B1, in progress), Tamil (native), Telugu (conversational)",
     "2nd place, Healthcare AI Hackathon",
     "Accenture Celebrates Excellence Award (x2) and Accenture Star Award",
     "Machine Learning internship, Severn Trent (Feb - Apr 2026)",

@@ -16,7 +16,7 @@ export const site = {
   seoDescription:
     "Applied AI Engineer building production GenAI and multi-agent systems on Azure and GCP - crash recovery, human approval, and measured quality.",
 
-  location: "UK · Relocating within Europe",
+  location: "Chennai, India · Open to relocation",
   // Shown as a small line in the hero and resume. Set to "" to hide.
   availability: "Open to senior GenAI, agentic & applied AI roles · 15 days' notice · Open to visa sponsorship",
   email: "gayathrenarayanan@gmail.com",

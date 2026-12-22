@@ -115,7 +115,7 @@ body::before {
   color: var(--accent);
 }
 
-/* Print styles - public/Gayathri.pdf is a print of the Resume page */
+/* Print styles - Resume page prints cleanly to PDF */
 @media print {
   @page {
     size: A4;
