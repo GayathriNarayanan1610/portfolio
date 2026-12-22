@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/systems",
     "/evals",
     "/writing",
+    "/writing/prompt-injection-email-agent",
     "/writing/durable-state-checkpointing",
     "/timeline",
     "/resume",

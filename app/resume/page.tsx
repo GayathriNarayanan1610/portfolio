@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import ResumeActions from "@/components/ResumeActions";
 import { site } from "@/lib/config";
-import { resume } from "@/lib/data";
+import { projects, resume } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: `Resume - ${site.name}`,
@@ -93,9 +93,42 @@ export default function ResumePage() {
         </Section>
       </Reveal>
 
+      {/* Projects */}
+      <Reveal>
+        <Section n="03" title="Selected projects">
+          <div className="space-y-6">
+            {projects
+              .filter((p) => !p.secondary)
+              .map((p) => (
+                <div key={p.title}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-display font-semibold text-text">
+                      {p.title}
+                    </h3>
+                    <span className="font-mono text-xs text-faint">
+                      {p.subtitle}
+                    </span>
+                  </div>
+                  <ul className="mt-3 space-y-1.5">
+                    {p.highlights?.map((h) => (
+                      <li
+                        key={h}
+                        className="flex gap-2.5 text-sm leading-relaxed text-muted"
+                      >
+                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+          </div>
+        </Section>
+      </Reveal>
+
       {/* Skills */}
       <Reveal>
-        <Section n="03" title="Skills">
+        <Section n="04" title="Skills">
           <div className="grid gap-5 sm:grid-cols-2">
             {resume.skills.map((s) => (
               <div key={s.group}>
@@ -120,7 +153,7 @@ export default function ResumePage() {
 
       {/* Education */}
       <Reveal>
-        <Section n="04" title="Education">
+        <Section n="05" title="Education">
           <div className="space-y-4">
             {resume.education.map((ed) => (
               <div
@@ -142,7 +175,7 @@ export default function ResumePage() {
 
       {/* Additional */}
       <Reveal>
-        <Section n="05" title="Additional">
+        <Section n="06" title="Additional">
           <ul className="space-y-1.5">
             {resume.additional.map((a, i) => (
               <li

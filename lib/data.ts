@@ -5,10 +5,10 @@
 
 // ─── Credibility signals (hero strip) ───────────────────────
 export const signals: { value: string; label: string }[] = [
+  { value: "12/12", label: "injected crashes recovered, no duplicate writes" },
   { value: "91.7%", label: "NL→SQL execution accuracy" },
-  { value: "8+ yrs", label: "production Python & Azure Integration" },
-  { value: "Azure", label: "deployed, live, with CI/CD" },
-  { value: "Team Lead", label: "led a team of software engineers at Accenture" },
+  { value: "Azure + GCP", label: "deployed, with CI/CD" },
+  { value: "8+ yrs", label: "enterprise engineering, including team lead" },
 ];
 
 // ─── Projects ────────────────────────────────────────────────
@@ -22,6 +22,12 @@ export type Project = {
   href: string;
   // Optional external live deployment. If set, clicking the card opens this.
   liveUrl?: string;
+  // Source code link, shown on the Systems page.
+  repoUrl?: string;
+  // Full-width first card on the home page.
+  lead?: boolean;
+  // Shown in the smaller "Also built" row on the home page.
+  secondary?: boolean;
   // Longer detail shown on the Systems page deep-dive.
   highlights?: string[];
   // Optional representative code snippet shown inline on the Systems page.
@@ -34,18 +40,39 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "Sales Context Intelligence Agent",
+    subtitle: "Multi-agent · A2A + MCP · GCP",
+    metric: "94/94 facts traceable",
+    status: "Deployed on GCP",
+    lead: true,
+    blurb:
+      "A multi-agent system that reconciles Salesforce records with sales email threads into one evidence-backed account profile. Every extracted fact carries a verbatim quote, conflicts are flagged rather than overwritten, and nothing reaches the CRM until a person approves it.",
+    tags: ["Multi-agent", "A2A", "MCP", "LangGraph", "GCP", "Terraform", "pgvector", "React"],
+    href: "/systems#sales-context-agent",
+    repoUrl: "https://github.com/GayathriNarayanan1610/sales-context-agent",
+    highlights: [
+      "A LangGraph supervisor coordinates extraction and risk agents running as separate A2A services, with a Postgres-checkpointed approval gate.",
+      "Safe writes: one idempotency key per change, a re-read before writing so newer CRM edits are never overwritten, and an append-only audit log.",
+      "Untrusted email is screened for prompt injection and stripped of contact and payment details before any LLM sees it. MCP clients can read and analyse, but not approve.",
+      "Runs on Cloud Run, Cloud SQL and Pub/Sub, defined in Terraform and deployed from GitHub Actions with Workload Identity Federation (no stored keys).",
+      "CI gates on a 15-account synthetic golden set: every fact traceable, every planted conflict found, zero false discrepancies.",
+    ],
+  },
+  {
     title: "Agentic Integration Service",
     subtitle: "LangGraph + Azure",
-    metric: "Survives restart",
+    metric: "12/12 crash recovery",
     status: "Deployed live",
     blurb:
-      "A multi-step enterprise agent that gates high-value actions behind human approval, writes idempotently, and keeps durable state that outlives a container restart.",
+      "A multi-step enterprise agent that gates high-value actions behind human approval, writes each ticket exactly once, and picks up where it left off when the process is killed mid-run.",
     tags: ["LangGraph", "Azure", "Postgres", "Human-in-the-loop"],
-    href: "/systems",
+    href: "/systems#agentic-integration-service",
+    repoUrl: "https://github.com/GayathriNarayanan1610/agentic-integration-service",
     highlights: [
       "Orchestrates 3 enterprise tools (CRM lookup, enrichment, ticketing) via Azure OpenAI-driven routing.",
       "High-value actions gated behind human-in-the-loop approval; idempotent writes; decision-level audit log that replays every step.",
-      "State persisted to Postgres so a pending approval survives a full container restart; resilient pooled DB connections.",
+      "Crash recovery: runs hold a lease, and an orphaned run resumes from its last checkpoint. Tested by killing the run at 6 points across 3 scenarios - 12/12 recovered, and no approver was asked twice.",
+      "Typed tool contracts: every LLM argument is validated before a system is called or a person is asked to approve. Idempotency keys are derived on the server, so the model can't cause a duplicate.",
       "Containerised and deployed to Azure Container Apps with CI/CD and runtime-injected secrets.",
     ],
   },
@@ -58,6 +85,7 @@ export const projects: Project[] = [
       "Ask a question in plain English, get an answer from the database with read-only guardrails and a self-correction loop that repairs failed queries.",
     tags: ["FastAPI", "NL→SQL", "Guardrails", "Streamlit"],
     href: "/evals",
+    repoUrl: "https://github.com/GayathriNarayanan1610/ai-data-copilot",
     liveUrl: "https://copilot.jollyglacier-1f65987e.uksouth.azurecontainerapps.io/",
     highlights: [
       "Evaluated on a reference-SQL golden set with order-independent result comparison.",
@@ -70,6 +98,8 @@ export const projects: Project[] = [
     title: "RAG / Agent Evaluation Harness",
     subtitle: "Reusable quality platform",
     metric: "Quality, tracked",
+    secondary: true,
+    repoUrl: "https://github.com/GayathriNarayanan1610/rag-evaluation-service",
     blurb:
       "Scores retrieval and generation on hit-rate, MRR, faithfulness, answer-relevance and refusal-rate inside a regression suite so quality is tracked over time, not assumed.",
     tags: ["Evaluation", "Regression", "Retrieval"],
@@ -84,10 +114,12 @@ export const projects: Project[] = [
     title: "MCP Tool Connector",
     subtitle: "FastMCP",
     metric: "Typed contracts",
+    secondary: true,
+    repoUrl: "https://github.com/GayathriNarayanan1610/mcp-tool-connector",
     blurb:
-      "An MCP server exposing Pydantic-validated tool contracts typed, safe interfaces for agent tool use.",
+      "An MCP server exposing Pydantic-validated tool contracts: typed, safe interfaces for agent tool use.",
     tags: ["MCP", "FastMCP", "Pydantic"],
-    href: "/systems",
+    href: "/systems#mcp-tool-connector",
     highlights: [
       "Exposes tools over the Model Context Protocol with strict, typed input/output contracts.",
       "Pydantic validation makes agent tool calls safe and predictable.",
@@ -131,6 +163,8 @@ export type FlowStep = {
   detail: string;
   audit: string;
   gate?: boolean;
+  // Offers the "crash after the write" demo on this step.
+  crashable?: boolean;
 };
 
 export const agentFlow: FlowStep[] = [
@@ -156,13 +190,15 @@ export const agentFlow: FlowStep[] = [
     label: "Approval gate",
     gate: true,
     detail:
-      "This is a high-value action, so it pauses for human approval. State is checkpointed to Postgres a pending approval survives a full container restart.",
+      "This is a high-value action, so it pauses for human approval. State is checkpointed to Postgres, so a pending approval survives a full container restart.",
     audit: "paused · awaiting human approval (state persisted to Postgres)",
   },
   {
     label: "Ticketing",
     tool: "ticket.create",
-    detail: "Create the ticket. The write is idempotent, so a retry is safe.",
+    crashable: true,
+    detail:
+      "Create the ticket. The idempotency key is derived on the server, so repeating the write returns the same ticket. Try killing the process right after the write.",
     audit: "tool: ticket.create (idempotent) → TICKET-4471 created",
   },
   {
@@ -197,6 +233,48 @@ export const evals = {
   },
 };
 
+// Reliability and safety results (Evals page). Source: the test and eval suites
+// in agentic-integration-service and sales-context-agent.
+export const crashMatrix: {
+  scenario: string;
+  cases: { point: string; path: string }[];
+}[] = [
+  {
+    scenario: "Low value, no approval",
+    cases: [
+      { point: "Run registered", path: "restarted from the stored request" },
+      { point: "Read tool returned", path: "resumed from checkpoint" },
+      { point: "Ticket written", path: "resumed from checkpoint" },
+      { point: "Before final status", path: "status settled" },
+    ],
+  },
+  {
+    scenario: "High value, approved",
+    cases: [
+      { point: "Run registered", path: "restarted from the stored request" },
+      { point: "Read tool returned", path: "resumed from checkpoint" },
+      { point: "Approval requested", path: "resumed from checkpoint" },
+      { point: "Decision recorded", path: "resumed with the recorded decision" },
+      { point: "Ticket written", path: "resumed with the recorded decision" },
+      { point: "Before final status", path: "status settled" },
+    ],
+  },
+  {
+    scenario: "High value, rejected",
+    cases: [
+      { point: "Decision recorded", path: "resumed with the recorded decision" },
+      { point: "Before final status", path: "status settled" },
+    ],
+  },
+];
+
+export const salesEvals: { value: string; label: string; note: string }[] = [
+  { value: "94/94", label: "facts traceable", note: "Each one matched to a verbatim quote in the source email" },
+  { value: "11/11", label: "planted conflicts found", note: "Email and CRM disagreements, with 0 false discrepancies" },
+  { value: "21/25", label: "injection attacks blocked", note: "Regex rules alone, with 0/25 false alarms on look-alike text" },
+  { value: "0", label: "writes before approval", note: "Checked by an automated eval, not assumed" },
+];
+
 // ─── Timeline ────────────────────────────────────────────────
 export type TimelineEntry = {
   period: string;
@@ -208,11 +286,19 @@ export type TimelineEntry = {
 
 export const timeline: TimelineEntry[] = [
   {
-    period: "Jun 2026 - Current",
+    period: "Nov 2026 - Present",
+    title: "Applied AI Engineer (Contract)",
+    org: "Kusnierz Consolidated Manufacturing Ltd.",
+    summary:
+      "Building applied AI systems for a manufacturing business, continuing from my internship with the company.",
+    tags: ["Applied AI", "LLMs", "Industry"],
+  },
+  {
+    period: "From Jun 2026",
     title: "AI Engineer Intern",
     org: "Kusnierz Consolidated Manufacturing Ltd.",
     summary:
-      "Building an LLM pipeline that constructs a knowledge graph of claims, assumptions, and evidence from technical documents, with a confidentiality-aware router that keeps sensitive documents on a local LLM (Ollama/Qwen) while sending non-sensitive ones to a cloud model (Gemini).",      
+      "Built LLM pipelines for technical documents, covering information extraction, knowledge graphs, and evaluation. Led to a contract role.",
     tags: ["Knowledge Graph", "LLMs", "Neo4j", "Industry"],
   },
   {
@@ -228,7 +314,7 @@ export const timeline: TimelineEntry[] = [
     title: "MSc Artificial Intelligence & Machine Learning",
     org: "University of Birmingham",
     summary:
-      "In progress. Foundations plus applied LLM, agentic systems, and evaluation work that feeds directly into the projects on this site.",
+      "Graduated with Distinction. Foundations plus applied LLM, agentic systems, and evaluation work that feeds directly into the projects on this site.",
     tags: ["LLMs", "Agents", "Evaluation"],
   },
   {
@@ -236,7 +322,7 @@ export const timeline: TimelineEntry[] = [
     title: "Application Development Team Lead",
     org: "Accenture",
     summary:
-      "Led a team of software engineers, building the platform and services layer that enterprise AI and intelligent-automation workloads ran on reliability, integration, and observability as the core mandate. Owned delivery end-to-end, mentored engineers, ran reviews, and enforced CI/CD standards.",
+      "Led a team of software engineers, building the platform and services layer that enterprise AI and intelligent-automation workloads ran on, with reliability, integration, and observability as the core mandate. Owned delivery end-to-end, mentored engineers, ran reviews, and enforced CI/CD standards.",
     tags: ["Leadership", "Platform", "CI/CD", "Observability"],
   },
   {
@@ -274,17 +360,23 @@ export const timeline: TimelineEntry[] = [
 // ─── Resume content ──────────────────────────────────────────
 export const resume = {
   summary:
-    "AI Engineer and technical lead with 8+ years of enterprise software engineering, including 3+ years building the production platforms and services that AI and intelligent-automation workflows run on. Currently completing an MSc in Artificial Intelligence and Machine Learning at the University of Birmingham. Designs, builds, and deploys AI applications end-to-end, LLM agents with tool calling and orchestration (LangGraph), retrieval systems with evaluation harnesses, and guardrailed copilots shipped as secure, containerised services running live on Microsoft Azure. Strong background in enterprise integration, cloud-native architecture, and leading engineering teams, with a focus on making AI reliable, governed, and cost-aware in production.",
+    "Applied AI Engineer and technical lead with 8+ years of enterprise software engineering, including 3+ years building the production platforms that AI and intelligent-automation workflows run on. MSc in Artificial Intelligence and Machine Learning (Distinction), University of Birmingham. Designs, builds, and deploys GenAI systems end-to-end: multi-agent orchestration with LangGraph, A2A and MCP, retrieval with evaluation harnesses, and guardrailed copilots, shipped as secure, containerised services on Azure and GCP. Brings enterprise integration and team leadership experience to making AI reliable, governed, and cost-aware in production.",
 
   experience: [
     {
+      role: "Applied AI Engineer (Contract)",
+      org: "Kusnierz Consolidated Manufacturing Ltd.",
+      period: "Nov 2026 - Present",
+      points: [
+        "Building applied AI systems for a manufacturing business, continuing from an internship with the company.",
+      ],
+    },
+    {
       role: "AI Engineer Intern",
       org: "Kusnierz Consolidated Manufacturing Ltd.",
-      period: "Dec 2023 - Aug 2025",
+      period: "From Jun 2026",
       points: [
-        "Building an LLM pipeline that constructs a knowledge graph of claims, assumptions, and evidence from technical documents, with a confidentiality-aware router that keeps sensitive documents on a local LLM (Qwen) while sending non-sensitive ones to a cloud model (Gemini).",
-        "Extracting and linking claims to supporting/contradicting evidence (retrieval + NLI) and storing them in a SQLite/graph evidence map with per-claim status (proven/assumed/contradicted/missing).",
-        "Developing an evaluation harness measuring extraction precision/recall/F1 against a human-labelled gold set, plus systems-correctness checks including a verifiable routing-safety guarantee (no confidential document ever reaches the cloud).",        
+        "Built LLM pipelines for technical documents, covering information extraction, knowledge graphs, and evaluation against human-labelled data.",
       ],
     },
     {
@@ -292,8 +384,8 @@ export const resume = {
       org: "Accenture",
       period: "Dec 2023 - Aug 2025",
       points: [
-        "Built the platform layer for enterprise AI reusable Python APIs and secure backend services enabling AI workflows, orchestration, and data access across multiple enterprise systems.",
-        "Led the migration of 40+ APIs to Azure Integration Services, replacing ageing integration layers that were constraining scale improving performance and reliability across connected systems.",
+        "Built the platform layer for enterprise AI: reusable Python APIs and secure backend services enabling AI workflows, orchestration, and data access across multiple enterprise systems.",
+        "Led the migration of 40+ APIs to Azure Integration Services, replacing ageing integration layers that were constraining scale and improving performance and reliability across connected systems.",
         "Shipped production cloud services with authentication, monitoring, logging, CI/CD, and governance controls, meeting the security and audit requirements of regulated clients in finance, healthcare, and utilities.",
         "Partnered with solution architects and business stakeholders to identify AI-automation opportunities and turn ambiguous requirements into technical designs that shipped.",
         "Led and mentored a team of software engineers, setting engineering standards through code reviews and knowledge sharing.",
@@ -322,7 +414,7 @@ export const resume = {
       role: "Application Development Associate",
       org: "Accenture",
       period: "Nov 2016 - May 2018",
-      points: ["Built and tested enterprise integration components on MuleSoft, and carried out major version migrations (Mule 3.8 through 4.4), replacing deprecated components working to client delivery standards"],
+      points: ["Built and tested enterprise integration components on MuleSoft, and carried out major version migrations (Mule 3.8 through 4.4), replacing deprecated components and working to client delivery standards."],
     },
   ],
 
@@ -332,43 +424,76 @@ export const resume = {
       items: [
         "LangGraph",
         "LangChain",
+        "Multi-agent (A2A)",
+        "MCP (FastMCP)",
         "Tool / function calling",
         "Human-in-the-loop",
-        "MCP (FastMCP)",
-        "State management",
+        "Durable state & crash recovery",
         "Idempotency",
       ],
     },
     {
-      group: "Evaluation & reliability",
+      group: "LLM security & governance",
       items: [
-        "Execution-accuracy eval",
-        "Refusal eval",
-        "Faithfulness / hit-rate / MRR",
-        "Deterministic test suites",
-        "Regression testing",
+        "Prompt-injection defence",
+        "PII redaction",
+        "Grounding & evidence checks",
+        "Audit logging",
+        "Least-privilege agents",
       ],
     },
     {
-      group: "Python & backend",
+      group: "Retrieval & knowledge",
+      items: [
+        "RAG",
+        "pgvector",
+        "Embeddings",
+        "Knowledge graphs",
+        "Neo4j",
+      ],
+    },
+    {
+      group: "Evaluation & observability",
+      items: [
+        "Golden sets & CI quality gates",
+        "Execution-accuracy eval",
+        "Refusal eval",
+        "Faithfulness / hit-rate / MRR",
+        "Fault-injection testing",
+        "Langfuse",
+      ],
+    },
+    {
+      group: "Models",
+      items: [
+        "Azure OpenAI",
+        "Claude",
+        "Gemini",
+        "Local LLMs (Ollama, Qwen)",
+      ],
+    },
+    {
+      group: "Python & full stack",
       items: [
         "Python 3.x (asyncio, typing)",
         "FastAPI",
         "Pydantic",
-        "REST APIs",
-        "OO / modular design",
         "Postgres",
+        "React",
+        "TypeScript",
       ],
     },
     {
       group: "Cloud & delivery",
       items: [
         "Azure Container Apps",
-        "Azure Container Registry",
-        "Azure OpenAI",
+        "GCP Cloud Run",
+        "Cloud SQL",
+        "Pub/Sub",
+        "Terraform",
         "Docker",
-        "CI/CD",
-        "Secret management",
+        "GitHub Actions",
+        "Workload Identity Federation",
       ],
     },
     {
@@ -377,16 +502,18 @@ export const resume = {
         "100+ production integrations",
         "40+ API migrations",
         "Azure Integration Services",
-        "Auditable workflows",
+        "MuleSoft",
+        "Salesforce",
+        "Event-driven architecture",
       ],
     },
   ],
 
   education: [
     {
-      degree: "MSc Artificial Intelligence & Machine Learning",
+      degree: "MSc Artificial Intelligence & Machine Learning - Distinction",
       org: "University of Birmingham",
-      period: "2025 - 2026 (in progress)",
+      period: "2025 - 2026",
     },
     {
       degree: "BE, Electrical & Electronics Engineering",
@@ -397,6 +524,7 @@ export const resume = {
 
   additional: [
     "2nd place, Healthcare AI Hackathon",
+    "Accenture Celebrates Excellence Award (x2) and Accenture Star Award",
     "Machine Learning internship, Severn Trent (Feb - Apr 2026)",
   ],
 };

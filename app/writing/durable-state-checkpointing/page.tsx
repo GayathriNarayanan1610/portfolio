@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/config";
 
@@ -87,6 +88,21 @@ export default function PostPage() {
             at the checkpoint layer, not just at the tool-call layer. Neither
             is a problem today; both are the honest answer to &ldquo;what would
             you change with more scale.&rdquo;
+          </p>
+
+          <p className="rounded-xl border border-border bg-surface p-5">
+            <span className="font-mono text-xs text-accent">
+              Update · December 2026
+            </span>
+            <br />
+            The second edge is now closed. When five approvals arrive at once
+            for the same run, one is accepted, the other four get a 409, and
+            one ticket is created. Recovery also covers crashes at any of six
+            points in a run, not only restarts at the gate.{" "}
+            <Link href="/evals" className="text-accent hover:underline">
+              See the results
+            </Link>
+            .
           </p>
         </div>
       </Reveal>

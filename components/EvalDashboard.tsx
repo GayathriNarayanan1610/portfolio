@@ -59,7 +59,7 @@ export default function EvalDashboard() {
           sub="every out-of-scope query declined"
         />
         <BigStat
-          value={`+${(c.withSelfCorrection - c.withoutSelfCorrection).toFixed(1)}`}
+          value={`+${(((c.passWith - c.passWithout) / c.answerable) * 100).toFixed(1)}`}
           label="Points from self-correction"
           sub={`${c.withoutSelfCorrection}% → ${c.withSelfCorrection}%`}
         />

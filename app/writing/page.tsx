@@ -11,6 +11,12 @@ export const metadata: Metadata = {
 
 const posts = [
   {
+    slug: "prompt-injection-email-agent",
+    title: "Your agent reads email. Assume some of it is hostile.",
+    dek: "Four layers of prompt-injection defence in a multi-agent system that can update a CRM - and the attacks the first layer missed.",
+    date: "22 December 2026",
+  },
+  {
     slug: "durable-state-checkpointing",
     title: "Designing durable state for a human-in-the-loop agent",
     dek: "How the Agentic Integration Service survives a container restart mid-approval - and what I'd do differently.",
