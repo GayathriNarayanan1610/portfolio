@@ -8,7 +8,7 @@ export const signals: { value: string; label: string }[] = [
   { value: "12/12", label: "injected crashes recovered, no duplicate writes" },
   { value: "91.7%", label: "NL→SQL execution accuracy" },
   { value: "Azure + GCP", label: "deployed, with CI/CD" },
-  { value: "8+ yrs", label: "enterprise engineering, including team lead" },
+  { value: "9 yrs", label: "enterprise engineering, including team lead" },
 ];
 
 // ─── Projects ────────────────────────────────────────────────
@@ -290,11 +290,11 @@ export const timeline: TimelineEntry[] = [
     title: "Applied AI Engineer (Contract)",
     org: "Kusnierz Consolidated Manufacturing Ltd.",
     summary:
-      "Building applied AI systems for a manufacturing business, continuing from my internship with the company.",
-    tags: ["Applied AI", "LLMs", "Industry"],
+      "Building agentic systems in LangGraph with MCP, human approval gates, and evaluation-first delivery, following my internship with the company.",
+    tags: ["LangGraph", "MCP", "Agents", "Evaluation"],
   },
   {
-    period: "From Jun 2026",
+    period: "Jun - Sep 2026",
     title: "AI Engineer Intern",
     org: "Kusnierz Consolidated Manufacturing Ltd.",
     summary:
@@ -360,7 +360,7 @@ export const timeline: TimelineEntry[] = [
 // ─── Resume content ──────────────────────────────────────────
 export const resume = {
   summary:
-    "Applied AI Engineer and technical lead with 8+ years of enterprise software engineering, including 3+ years building the production platforms that AI and intelligent-automation workflows run on. MSc in Artificial Intelligence and Machine Learning (Distinction), University of Birmingham. Designs, builds, and deploys GenAI systems end-to-end: multi-agent orchestration with LangGraph, A2A and MCP, retrieval with evaluation harnesses, and guardrailed copilots, shipped as secure, containerised services on Azure and GCP. Brings enterprise integration and team leadership experience to making AI reliable, governed, and cost-aware in production.",
+    "AI Engineer with nine years of enterprise software engineering, including the last three building production AI, and an MSc in AI and Machine Learning (Distinction) from the University of Birmingham. I've led a seven-person team that took an insurer's first LLM application from pilot to around 1,000 users, and I build agentic systems in LangGraph with MCP, human approval gates and evaluation-first delivery. My eight-year background in Azure, MuleSoft and API integration means I know how to connect AI safely to the enterprise systems where real work happens.",
 
   experience: [
     {
@@ -368,13 +368,13 @@ export const resume = {
       org: "Kusnierz Consolidated Manufacturing Ltd.",
       period: "Nov 2026 - Present",
       points: [
-        "Building applied AI systems for a manufacturing business, continuing from an internship with the company.",
+        "Building agentic systems in LangGraph with MCP, human approval gates, and evaluation-first delivery, following an internship with the company.",
       ],
     },
     {
       role: "AI Engineer Intern",
       org: "Kusnierz Consolidated Manufacturing Ltd.",
-      period: "From Jun 2026",
+      period: "Jun - Sep 2026",
       points: [
         "Built LLM pipelines for technical documents, covering information extraction, knowledge graphs, and evaluation against human-labelled data.",
       ],
