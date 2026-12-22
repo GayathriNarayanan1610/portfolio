@@ -31,11 +31,39 @@ export default function Home() {
         </Reveal>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {projects.map((p, i) => (
-            <Reveal key={p.title} delay={i * 70}>
-              <ProjectCard p={p} />
-            </Reveal>
-          ))}
+          {projects
+            .filter((p) => !p.secondary)
+            .map((p, i) => (
+              <Reveal
+                key={p.title}
+                delay={i * 70}
+                className={p.lead ? "md:col-span-2" : ""}
+              >
+                <ProjectCard p={p} />
+              </Reveal>
+            ))}
+        </div>
+
+        <p className="mt-10 font-mono text-xs uppercase tracking-wider text-faint">
+          Also built
+        </p>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          {projects
+            .filter((p) => p.secondary)
+            .map((p) => (
+              <Link
+                key={p.title}
+                href={p.href}
+                className="group rounded-xl border border-border px-5 py-4 transition-colors hover:border-accent/40"
+              >
+                <h3 className="font-display font-semibold text-text group-hover:text-accent">
+                  {p.title}
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted">
+                  {p.blurb}
+                </p>
+              </Link>
+            ))}
         </div>
       </section>
 
@@ -48,10 +76,10 @@ export default function Home() {
               I don&apos;t just build it - I prove it works.
             </h2>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
-              91.7% execution accuracy on a NL→SQL copilot, 100% refusal
-              correctness, and a self-correction loop you can toggle to see the
-              lift for yourself. Evaluation is the rarest thing in an AI
-              portfolio, so it gets its own page.
+              91.7% execution accuracy on an NL→SQL copilot. An agent killed at
+              12 different moments that recovered every time. A multi-agent
+              system tested against 25 prompt-injection attacks, including the
+              four it missed.
             </p>
             <Link
               href="/evals"
@@ -70,14 +98,14 @@ export default function Home() {
             <div>
               <p className="eyebrow">03 - Live from GitHub</p>
               <h2 className="mt-3 font-display text-2xl font-semibold text-text sm:text-3xl">
-                Latest repositories
+                Selected repositories
               </h2>
               <p className="mt-2 max-w-lg text-sm text-muted">
                 Pulled straight from{" "}
                 <span className="font-mono text-accent">
                   @{site.githubUsername}
                 </span>{" "}
-                - updates whenever the code is pushed to GitHub.
+                - details update whenever the code is pushed.
               </p>
             </div>
             <a
@@ -91,7 +119,7 @@ export default function Home() {
           </div>
         </Reveal>
         <div className="mt-8">
-          <GitHubProjects count={6} />
+          <GitHubProjects count={4} />
         </div>
       </section>
     </>

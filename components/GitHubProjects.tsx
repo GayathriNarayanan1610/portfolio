@@ -66,7 +66,11 @@ export default function GitHubProjects({ count = 6 }: { count?: number }) {
 
         const pinned = site.pinnedRepos.map((r) => r.toLowerCase());
         const ranked = data
-          .filter((r) => !r.fork)
+          .filter(
+            (r) =>
+              !r.fork &&
+              (pinned.length === 0 || pinned.includes(r.name.toLowerCase()))
+          )
           .sort((a, b) => {
             const ap = pinned.indexOf(a.name.toLowerCase());
             const bp = pinned.indexOf(b.name.toLowerCase());

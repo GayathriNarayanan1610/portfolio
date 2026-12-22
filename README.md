@@ -5,13 +5,13 @@ A clean, dark, developer-focused portfolio for AI/ML work. Built with Next.js
 
 **Features**
 
-- **Interactive Playground** — a real gradient-descent visualizer running in the
-  browser (adjustable learning rate, SGD vs Momentum, click to set start). No
-  backend needed. Optionally embed a live model from Hugging Face Spaces.
+- **Systems** — an interactive agent run with an approval gate and crash
+  recovery, plus architecture diagrams.
+- **Evals** — accuracy, crash-recovery, and safety results.
 - **Timeline** — roles, research, and milestones.
 - **Resume** — a print-clean page with one-click Save-as-PDF (or link your own PDF).
-- **GitHub Integration** — live-fetches your public repos and shows stars,
-  language, and forks.
+- **GitHub Integration** — live-fetches the repos listed in `pinnedRepos`
+  (`lib/config.ts`) and shows stars, language, and forks.
 
 ---
 
@@ -36,12 +36,11 @@ Almost everything lives in two files:
 
 Then optionally:
 
-- Drop a `resume.pdf` in `public/` and set `links.resumePdf: "/resume.pdf"` in
-  config to make the Resume button download it (otherwise it uses the browser's
-  Save-as-PDF).
+- The Resume button downloads `public/Gayathri.pdf`. Replace that file to update
+  the CV, and keep `lib/data.ts` in step with it. The repo is public, so leave
+  out your phone number and address.
 - Tweak colors in `app/globals.css` (the `:root` variables) — the accent is
   `--accent`.
-- Change the loss surface or optimizers in `components/Playground.tsx`.
 
 ## 3. Put it on GitHub
 

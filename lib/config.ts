@@ -4,34 +4,41 @@
 
 export const site = {
   name: "Gayathri Santhanakrishnan Narayanan",
-  role: "AI Engineer - LLM & Agentic Systems",
+  role: "Applied AI Engineer - GenAI & Agentic Systems",
 
   // Your positioning, straight from the work you actually ship.
   tagline:
-    "I design, build, and deploy production LLM and agentic systems that survive real operating conditions - durable state, human oversight, auditability, and measured quality.",
+    "I design, build, and deploy production GenAI and multi-agent systems on Azure and GCP - with crash recovery, human approval, prompt-injection defences, and measured quality.",
 
   // A shorter version for search engines and share previews (~150-160 chars
   // is the sweet spot before Google truncates it). The full tagline above is
   // still what's shown in the hero.
   seoDescription:
-    "AI Engineer building production LLM and agentic systems - durable state, human-in-the-loop approval, and measured quality (91.7% eval accuracy).",
+    "Applied AI Engineer building production GenAI and multi-agent systems on Azure and GCP - crash recovery, human approval, and measured quality.",
 
-  location: "UK · Relocating within Europe",
+  location: "Chennai, India · Open to relocation",
   // Shown as a small line in the hero and resume. Set to "" to hide.
-  availability: "Available Oct 2026 · Open to visa sponsorship",
+  availability: "Open to senior GenAI, agentic & applied AI roles · 15 days' notice · Open to visa sponsorship",
   email: "gayathrenarayanan@gmail.com",
 
   // Your live URL. Set this to your Vercel URL or custom domain once deployed
   // (e.g. "https://gayathrinarayanan.dev"). It's used for the social-share
   // preview (LinkedIn/X), the sitemap, and robots.txt - so update it before
   // sharing the link, or the preview image won't resolve.
-  url: "https://gayathrisnarayanan.online/",
+  // No trailing slash: page paths are appended to it in the sitemap.
+  url: "https://gayathrisnarayanan.online",
 
   // Your GitHub username. The projects section fetches your public repos live.
   githubUsername: "GayathriNarayanan1610",
 
-  // Optional: pin specific repos to the top by exact name (case-insensitive).
-  pinnedRepos: [] as string[],
+  // The repos to show on the home page, in this order (exact names,
+  // case-insensitive). Only these are shown; leave [] to show all public repos.
+  pinnedRepos: [
+    "sales-context-agent",
+    "agentic-integration-service",
+    "ai-data-copilot",
+    "mcp-tool-connector",
+  ] as string[],
 
   // Optional: embed a live model/agent demo hosted on Hugging Face Spaces.
   // Paste the full Space URL or leave "" to hide the embed.

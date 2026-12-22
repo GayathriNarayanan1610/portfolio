@@ -117,6 +117,39 @@ body::before {
 
 /* Print styles - Resume page prints cleanly to PDF */
 @media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+  :root {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #fff;
+    --border: #d5d8de;
+    --text: #111;
+    --muted: #333;
+    --faint: #555;
+    --accent: #3347b8;
+  }
+  html {
+    font-size: 13.5px;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .print-page section {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  li,
+  .print-page .grid > div {
+    break-inside: avoid;
+  }
   body::before {
     display: none;
   }
@@ -130,7 +163,7 @@ body::before {
     color: #111;
   }
   .print-page {
-    max-width: 100%;
-    padding: 0;
+    max-width: 100% !important;
+    padding: 0 !important;
   }
 }

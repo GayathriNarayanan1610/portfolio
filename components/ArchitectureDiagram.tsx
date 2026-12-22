@@ -130,10 +130,11 @@ export default function ArchitectureDiagram() {
   run_id: string
   status: "running" |
     "awaiting_approval" |
-    "complete"
+    "completed" | "failed"
   tool_calls: ToolCall[]
   pending_action?: Action
   checkpoint_at: timestamp
+  lease_expires_at: timestamp
   audit_log: AuditEntry[]
 }`}
           </pre>
@@ -152,6 +153,10 @@ export default function ArchitectureDiagram() {
               <span className="text-accent">checkpoint_at</span> is written
               before the gate opens, so a mid-approval restart never loses the
               pending action.
+            </li>
+            <li>
+              <span className="text-accent">lease_expires_at</span> shows when a
+              run&apos;s owner has died, so another process can recover it.
             </li>
             <li>
               <span className="text-accent">audit_log</span> is append-only -

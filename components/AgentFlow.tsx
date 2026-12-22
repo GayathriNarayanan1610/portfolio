@@ -10,7 +10,9 @@ export default function AgentFlow() {
   const [status, setStatus] = useState<Status>("idle");
   const [log, setLog] = useState<string[]>([]);
   const [restartNote, setRestartNote] = useState(false);
+  const [crashed, setCrashed] = useState(false);
 
+  const canCrash = step >= 0 && Boolean(agentFlow[step]?.crashable) && !crashed;
   const atGate = step >= 0 && agentFlow[step]?.gate && status === "awaiting";
 
   function pushLog(entry: string) {
@@ -58,7 +60,18 @@ export default function AgentFlow() {
     pushLog("⟳ container restarted · pending approval restored from Postgres");
   }
 
+  function simulateCrash() {
+    setCrashed(true);
+    setLog((l) => [
+      ...l,
+      "✕ process killed · ticket written, step not checkpointed",
+      "⟳ lease expired · run recovered with the recorded decision",
+      "tool: ticket.create → key already used, TICKET-4471 returned",
+    ]);
+  }
+
   function reset() {
+    setCrashed(false);
     setStep(-1);
     setStatus("idle");
     setLog([]);
@@ -105,8 +118,8 @@ export default function AgentFlow() {
             <p className="text-sm text-muted">
               A live model of the Agentic Integration Service. Step through a
               real run: Azure OpenAI-routed tool calls, a human approval gate on the
-              high-value action, and durable state you can prove by restarting
-              mid-run.
+              high-value action, and durable state you can test by restarting
+              or killing the run.
             </p>
           ) : (
             <>
@@ -149,6 +162,28 @@ export default function AgentFlow() {
                       Simulate restart
                     </button>
                   </div>
+                </div>
+              )}
+
+              {agentFlow[step].crashable && (
+                <div className="mt-4 rounded-lg border border-dashed border-border p-4">
+                  <p className="font-mono text-xs text-accent">
+                    CRASH RECOVERY · the hardest moment to fail
+                  </p>
+                  {canCrash ? (
+                    <button
+                      onClick={simulateCrash}
+                      className="mt-3 rounded-md border border-border px-3 py-1.5 font-mono text-xs text-muted hover:text-text"
+                    >
+                      Kill the process here
+                    </button>
+                  ) : (
+                    <p className="mt-2 text-xs leading-relaxed text-text">
+                      Recovered. The step ran again, but the ticket already
+                      existed, so there is still exactly one - and the approver
+                      was not asked twice.
+                    </p>
+                  )}
                 </div>
               )}
 
