@@ -322,8 +322,8 @@ export const timeline: TimelineEntry[] = [
     title: "Application Development Team Lead",
     org: "Accenture",
     summary:
-      "Led a team of software engineers, building the platform and services layer that enterprise AI and intelligent-automation workloads ran on, with reliability, integration, and observability as the core mandate. Owned delivery end-to-end, mentored engineers, ran reviews, and enforced CI/CD standards.",
-    tags: ["Leadership", "Platform", "CI/CD", "Observability"],
+      "Led a seven-person team that took an insurer's first LLM application from pilot to around 1,000 users. Built the platform and services layer that enterprise AI and intelligent-automation workloads ran on, with reliability, integration, and observability as the core mandate. Owned delivery end-to-end, mentored engineers, ran reviews, and enforced CI/CD standards.",
+    tags: ["Leadership", "LLMs", "Platform", "CI/CD", "Observability"],
   },
   {
     period: "Dec 2020 - Nov 2023",
@@ -384,11 +384,12 @@ export const resume = {
       org: "Accenture",
       period: "Dec 2023 - Aug 2025",
       points: [
+        "Led a seven-person team that took an insurer's first LLM application from pilot to around 1,000 users.",
         "Built the platform layer for enterprise AI: reusable Python APIs and secure backend services enabling AI workflows, orchestration, and data access across multiple enterprise systems.",
         "Led the migration of 40+ APIs to Azure Integration Services, replacing ageing integration layers that were constraining scale and improving performance and reliability across connected systems.",
         "Shipped production cloud services with authentication, monitoring, logging, CI/CD, and governance controls, meeting the security and audit requirements of regulated clients in finance, healthcare, and utilities.",
         "Partnered with solution architects and business stakeholders to identify AI-automation opportunities and turn ambiguous requirements into technical designs that shipped.",
-        "Led and mentored a team of software engineers, setting engineering standards through code reviews and knowledge sharing.",
+        "Mentored engineers and set engineering standards through code reviews and knowledge sharing.",
       ],
     },
     {
