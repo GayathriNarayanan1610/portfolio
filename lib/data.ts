@@ -73,6 +73,7 @@ export const projects: Project[] = [
       "High-value actions gated behind human-in-the-loop approval; idempotent writes; decision-level audit log that replays every step.",
       "Crash recovery: runs hold a lease, and an orphaned run resumes from its last checkpoint. Tested by killing the run at 6 points across 3 scenarios - 12/12 recovered, and no approver was asked twice.",
       "Typed tool contracts: every LLM argument is validated before a system is called or a person is asked to approve. Idempotency keys are derived on the server, so the model can't cause a duplicate.",
+      "Tested against a scripted hijacked model: 13/13 attacks blocked, with 0 unauthorised actions.",
       "Containerised and deployed to Azure Container Apps with CI/CD and runtime-injected secrets.",
     ],
   },
@@ -295,10 +296,10 @@ export const timeline: TimelineEntry[] = [
   },
   {
     period: "Jun - Sep 2026",
-    title: "AI Engineer Intern",
+    title: "MSc Thesis (industry project)",
     org: "Kusnierz Consolidated Manufacturing Ltd.",
     summary:
-      "Built LLM pipelines for technical documents, covering information extraction, knowledge graphs, and evaluation. Led to a contract role.",
+      "Built an LLM pipeline for technical documents, covering information extraction, knowledge graphs, and expert review.",
     tags: ["Knowledge Graph", "LLMs", "Neo4j", "Industry"],
   },
   {
@@ -330,7 +331,7 @@ export const timeline: TimelineEntry[] = [
     title: "Senior Software Engineer",
     org: "Accenture",
     summary:
-      "Moved 40+ integration services from webMethods to Azure, led the upgrade of 120+ services to Mule 4.4, and built deployment pipelines for 100+ services.",
+      "Moved 40+ integration services from webMethods to Azure, planned the upgrade of 120+ services to Mule 4.4, and built deployment pipelines for 100+ services.",
     tags: ["Azure", "MuleSoft", "Integrations", "CI/CD"],
   },
   {
@@ -368,18 +369,18 @@ export const resume = {
       org: "Kusnierz Consolidated Manufacturing Ltd.",
       period: "Nov 2026 - Present",
       points: [
-        "Designed an AI assistant for HR, finance, and IT support teams made of three agents: one answers questions from documents, one looks into business data, and one carries out requests.",
-        "Connected the agents to live HR, IT, and Finance systems through MCP servers I built (FastMCP), with input validation and human approval before any action runs.",
-        "Built the RAG document search, choosing pgvector after comparing it with FAISS and Pinecone on search quality, speed, filtering, and running effort.",
-        "Responsible for testing and monitoring: agent decisions, tool calls, delays, and failures are traced in Langfuse. Also wrote the Kubernetes (GKE) deployment configuration.",
+        "Designed an assistant for HR, finance, and IT support teams with three AI agents (LangChain): one answers questions from documents, one investigates business data, and one carries out requests.",
+        "Connected the agents to real HR, IT, and finance systems through MCP servers I built (FastMCP). A person must approve before the action agent runs a workflow.",
+        "Chose pgvector for document search (RAG) after comparing it with FAISS and Pinecone on search quality, speed, filtering, and running effort.",
+        "Responsible for testing and evaluation, tracing agent decisions, tool calls, delays, and failures in Langfuse to see where a workflow goes wrong.",
       ],
     },
     {
-      role: "AI Engineer Intern",
+      role: "MSc Thesis (industry project)",
       org: "Kusnierz Consolidated Manufacturing Ltd.",
       period: "Jun - Sep 2026",
       points: [
-        "Built LLM pipelines for technical documents, covering information extraction, knowledge graphs, and evaluation against human-labelled data.",
+        "Built an LLM pipeline for technical documents, covering information extraction, knowledge graphs, hybrid search, and a React review screen for expert checks.",
       ],
     },
     {
@@ -387,12 +388,13 @@ export const resume = {
       org: "Accenture",
       period: "Dec 2023 - Aug 2025",
       points: [
-        "Led a seven-person team that took an insurer's first LLM application from pilot to around 1,000 weekly users, answering questions across 10,000+ policy, claims, and underwriting documents (Azure OpenAI, Copilot Studio).",
-        "Designed the retrieval: document chunking, index structure, and hybrid keyword and vector search with re-ranking (Azure AI Search, Python, FastAPI). It found the right document in the top 5 results 87% of the time (Recall@5 0.87).",
-        "Enforced document-level access by filtering results by security group (Entra ID), and tested that blocked users really were blocked.",
-        "Proposed and ran the quality checks: an expert-reviewed test set, a check before each release, and a step that verified answers against their sources and sent unclear questions to human support.",
-        "Built a reusable Python layer of APIs and services with security, access control, monitoring, and automated deployment, and Terraform templates for consistent AWS environments.",
-        "Managed two direct reports and helped with hiring.",
+        "Led a seven-person team (development, QA, infrastructure) while building an insurer's first production GenAI assistant hands-on. It grew from a 5,000-document pilot to 10,000+ documents, about 1,000 weekly users, and 200+ questions a day (Azure OpenAI, Copilot Studio).",
+        "Designed how documents are split and indexed, and built a two-stage search service that combines keyword and vector results, then re-ranks them (Python, FastAPI, Azure AI Search).",
+        "Set up document-level access (Entra ID) so users only get answers from files they are allowed to see, and confirmed it with tests that blocked users stay blocked.",
+        "Proposed and ran the team's quality checks: an expert-reviewed test set, a check before each release, and a check of answers against their sources. The team reached Recall@5 of 0.87.",
+        "Built a reusable Python layer of APIs and services with access control, monitoring, logging, and CI/CD, giving AI tools governed access to enterprise documents.",
+        "Wrote reusable Terraform modules and GitHub Actions pipelines for AWS development and staging environments.",
+        "Managed and mentored two direct reports, and helped with internal hiring.",
       ],
     },
     {
@@ -400,10 +402,9 @@ export const resume = {
       org: "Accenture",
       period: "Dec 2020 - Nov 2023",
       points: [
-        "Moved 40+ integration services from webMethods to Azure with a team of 10-15, choosing the right Azure service for each and leading design, build, and go-live for most of them.",
-        "Planned and led the upgrade of 120+ services from Mule 3.9 to 4.4 against a tight deadline, building 50+ of them myself.",
-        "Built automated build and deployment pipelines (Azure DevOps) for 100+ services, replacing four older tools, with automatic quality and security checks.",
-        "Set up network security and API gateway rules in test environments (Azure Firewall, NSGs, API Management), and worked with the infrastructure team for production.",
+        "Moved 40+ integration services from webMethods to Azure with a team of 10-15, choosing the target for each service and working from design to go-live.",
+        "Built Azure DevOps pipelines for 100+ services, replacing four older tools and adding automatic quality and security checks.",
+        "Designed the approach and roadmap for upgrading 120+ services from Mule 3.9 to 4.4 in five months, and personally developed 50+ of them.",
       ],
     },
     {
@@ -460,6 +461,7 @@ export const resume = {
         "Embeddings",
         "Knowledge graphs",
         "Neo4j",
+        "Ontology design",
       ],
     },
     {
